@@ -4,10 +4,9 @@ ThisBuild / organization := "$organisation$"
 ThisBuild / version := "$version$"
 ThisBuild / scalaVersion      := "$scalaVersion$"
 ThisBuild / fork              := true
-ThisBuild / scalacOptions     := optionsOnOrElse("2.13", "2.12")("-Ywarn-unused")("").value
+ThisBuild / scalacOptions     += "-Wunused:imports"
 ThisBuild / semanticdbEnabled := true
 ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
-ThisBuild / scalafixDependencies ++= List("com.github.liancheng" %% "organize-imports" % "0.6.0")
 
 def settingsApp = Seq(
   name := "$name$",
@@ -23,7 +22,7 @@ def settingsApp = Seq(
 
 def settingsDocker = Seq(
   Docker / version          := version.value,
-  dockerBaseImage := "eclipse-temurin:20.0.1_9-jre",
+  dockerBaseImage    := "eclipse-temurin:21-jre",
 )
 
 lazy val root = (project in file("."))
